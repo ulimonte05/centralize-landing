@@ -1,0 +1,70 @@
+---
+import Guia from '@/components/Guia.astro';
+---
+<Guia slug="plantillas-de-whatsapp-para-inmobiliarias">
+  <p>Si tu inmobiliaria quiere escribirle a un contacto que no le escribió en las últimas 24 horas (para un recontacto, un aviso de baja de precio o una propiedad nueva), WhatsApp solo te deja hacerlo con una <strong>plantilla aprobada por Meta</strong>. Esta guía explica cómo funcionan y trae ejemplos para adaptar.</p>
+
+  <h2>Qué es una plantilla de WhatsApp</h2>
+  <p>Es un mensaje con un texto fijo que Meta revisa y aprueba antes de que lo puedas usar. Puede tener:</p>
+  <ul>
+    <li><strong>Variables</strong> para personalizar, como el nombre o la zona: en el editor se escriben <code>{'{{1}}'}</code>, <code>{'{{2}}'}</code>, etc.</li>
+    <li><strong>Encabezado</strong> opcional: texto, foto, video o PDF (la foto de la propiedad, por ejemplo).</li>
+    <li><strong>Botones</strong>: respuestas rápidas ("Sí, me interesa") o un link.</li>
+  </ul>
+  <p>Las plantillas solo se usan con la API de WhatsApp Business, directamente o a través de un proveedor. La app común de WhatsApp Business no las tiene.</p>
+
+  <h2>Las tres categorías, y cuál te toca</h2>
+  <table>
+    <thead><tr><th>Categoría</th><th>Para qué es</th><th>Ejemplo inmobiliario</th></tr></thead>
+    <tbody>
+      <tr><td>Marketing</td><td>Promocionar, recontactar, ofrecer</td><td>Recontacto de leads fríos, propiedad nueva, baja de precio</td></tr>
+      <tr><td>Utilidad</td><td>Avisos sobre algo que la persona ya pidió o tiene en curso</td><td>Confirmación o recordatorio de una visita agendada</td></tr>
+      <tr><td>Autenticación</td><td>Códigos de verificación</td><td>Casi nunca la vas a usar</td></tr>
+    </tbody>
+  </table>
+  <p>Meta cobra por cada plantilla entregada, con un precio distinto según la categoría y el país del contacto (marketing es la más cara). Revisá la tarifa vigente en la documentación de precios de WhatsApp Business antes de calcular una campaña. Si declarás como utilidad una plantilla que en realidad es promocional, Meta la recategoriza como marketing.</p>
+
+  <h2>Por qué Meta rechaza una plantilla</h2>
+  <ul>
+    <li><strong>Variables sin contexto:</strong> un mensaje que es casi todo variables (<code>{'{{1}}, {{2}} {{3}}'}</code>) o que empieza o termina con una variable.</li>
+    <li><strong>Categoría equivocada:</strong> un "recordatorio" que en realidad ofrece propiedades.</li>
+    <li><strong>Contenido engañoso o agresivo:</strong> urgencia falsa, promesas de rentabilidad, mayúsculas.</li>
+    <li><strong>Pedir datos sensibles</strong> por el chat (documentos, datos de tarjeta).</li>
+    <li><strong>Errores de formato:</strong> variables mal numeradas, links acortados o rotos.</li>
+  </ul>
+  <p>Cuando una plantilla se rechaza, ajustá el texto y volvé a enviarla. Y aunque esté aprobada, si mucha gente la bloquea o la reporta, Meta puede pausarla.</p>
+
+  <h2>8 ejemplos para inmobiliarias</h2>
+  <p>Son puntos de partida: adaptalos a tu voz y a tu inmobiliaria. Que Meta los apruebe depende del texto final y de tu cuenta.</p>
+
+  <h3>1. Recontacto de un lead frío (marketing)</h3>
+  <blockquote>Hola {'{{1}}'}, te escribimos de {'{{2}}'}. Hace un tiempo consultaste por una propiedad en {'{{3}}'}. ¿Seguís buscando?<br>[Sí, sigo buscando] [Ya no]</blockquote>
+
+  <h3>2. Recontacto con una novedad concreta (marketing)</h3>
+  <blockquote>Hola {'{{1}}'}, soy de {'{{2}}'}. Entraron propiedades nuevas en {'{{3}}'} parecidas a la que consultaste. ¿Querés que te pase las opciones?<br>[Sí, pasámelas] [No, gracias]</blockquote>
+
+  <h3>3. Baja de precio (marketing)</h3>
+  <blockquote>Hola {'{{1}}'}, la propiedad de {'{{2}}'} por la que consultaste bajó de precio. ¿Te paso los datos actualizados?<br>[Sí] [Ya no busco]</blockquote>
+
+  <h3>4. Propiedad nueva que coincide con la búsqueda (marketing)</h3>
+  <blockquote>Hola {'{{1}}'}, entró un {'{{2}}'} en {'{{3}}'} que coincide con lo que buscabas. ¿Querés verlo?<br>[Quiero verlo] [No me interesa]</blockquote>
+
+  <h3>5. Seguimiento después de una visita (marketing)</h3>
+  <blockquote>Hola {'{{1}}'}, ¿qué te pareció la propiedad de {'{{2}}'}? Si querés, coordinamos una segunda visita o te mando opciones parecidas.<br>[Segunda visita] [Otras opciones] [No, gracias]</blockquote>
+
+  <h3>6. Captación de propietarios (marketing)</h3>
+  <blockquote>Hola {'{{1}}'}, te escribimos de {'{{2}}'}. Tenemos compradores buscando en {'{{3}}'}. Si estás pensando en vender, te hacemos una tasación sin cargo.<br>[Quiero la tasación] [No por ahora]</blockquote>
+
+  <h3>7. Confirmación de visita (utilidad)</h3>
+  <blockquote>Hola {'{{1}}'}, te confirmamos la visita a {'{{2}}'} el {'{{3}}'} a las {'{{4}}'}. ¿Te queda bien?<br>[Confirmo] [Necesito cambiarla]</blockquote>
+
+  <h3>8. Recordatorio de visita (utilidad)</h3>
+  <blockquote>Hola {'{{1}}'}, te recordamos la visita de hoy a las {'{{2}}'} en {'{{3}}'}. Te espera {'{{4}}'}.</blockquote>
+
+  <h2>Tres reglas para que funcionen</h2>
+  <ol>
+    <li><strong>Una pregunta, con botones.</strong> Cuanto menos cueste responder, más responden.</li>
+    <li><strong>Que se entienda quién escribe y por qué.</strong> El que no se acuerda de vos y no entiende por qué le escribís, bloquea.</li>
+    <li><strong>Tené listo qué pasa después.</strong> El mensaje es lo fácil; lo difícil es atender a todos los que responden en el día. Lo contamos en <a class="link" href="/guias/recontactar-leads-frios-por-whatsapp">cómo recontactar leads fríos por WhatsApp</a>.</li>
+  </ol>
+</Guia>

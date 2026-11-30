@@ -172,11 +172,11 @@ export function renderChatShell(opts: { instance: string; mode: 'hero' | 'panel'
     : `<div class="composer" aria-hidden="true"><span class="c-plus"></span><div class="c-field"><span class="c-txt"></span><i class="c-caret"></i><em>Mensaje</em></div><span class="c-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="c-send"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></span></div>`;
   return `<div class="chat ${opts.classes || ''}" data-chat="${opts.instance}" data-mode="${opts.mode}" data-scene="${opts.sceneId}"${opts.panel ? ` data-panel-for="${opts.panel}"` : ''}>
   <div class="chat-head">
-    <img src="/assets/centralito.jpg" width="36" height="36" alt="Centralito">
+    <img src="/assets/centralito-96.webp" width="36" height="36" alt="Centralito, asistente de IA para inmobiliarias">
     <div class="who"><b>Centralito</b><small>en línea</small><span class="tag">${esc(opts.etiqueta)}</span></div>
-    <div class="chat-ctl ${opts.controls === false ? 'ctl-min' : ''}"><button type="button" data-act="pause" aria-pressed="false"><span class="i" aria-hidden="true">${ICON.pause}</span><span class="t">Pausar</span></button><button type="button" data-act="all"><span aria-hidden="true">${ICON.all}</span><span class="t">Ver todo</span></button></div>
+    <div class="chat-ctl ${opts.controls === false ? 'ctl-min' : ''}"><button type="button" data-act="pause" aria-pressed="false" aria-label="Pausar la demo"><span class="i" aria-hidden="true">${ICON.pause}</span><span class="t">Pausar</span></button><button type="button" data-act="all" aria-label="Ver toda la conversación"><span aria-hidden="true">${ICON.all}</span><span class="t">Ver todo</span></button></div>
   </div>
-  <div class="chat-body"><div class="notif" aria-hidden="true"><img src="/assets/centralito.jpg" width="28" height="28" alt=""><div><b>Centralito</b><span>Buen día, Caro. Hoy: 3 leads de anoche…</span></div></div><div class="msgs" role="log" aria-label="Conversación de ejemplo con Centralito">${opts.inner}</div></div>
+  <div class="chat-body"><div class="notif" aria-hidden="true"><img src="/assets/centralito-96.webp" width="28" height="28" alt=""><div><b>Centralito</b><span>Buen día, Caro. Hoy: 3 leads de anoche…</span></div></div><div class="msgs" role="log" aria-label="Conversación de ejemplo con Centralito">${opts.inner}</div></div>
   ${opts.chips ? `<div class="chat-chips" aria-label="Pedidos sugeridos">${opts.chips}</div>` : ''}
   ${composer}
   <div class="sr-only" aria-live="polite" data-announce></div>

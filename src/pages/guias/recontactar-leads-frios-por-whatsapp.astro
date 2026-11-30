@@ -1,0 +1,66 @@
+---
+import Guia from '@/components/Guia.astro';
+---
+<Guia slug="recontactar-leads-frios-por-whatsapp">
+  <p>Toda inmobiliaria con algunos años tiene lo mismo en el CRM: miles de contactos que consultaron una vez por una propiedad, recibieron una respuesta y nunca más supieron nada. No es falta de ganas. Hacer el segundo, el tercer y el cuarto mensaje a mano, con los asesores ocupados en las operaciones del día, no da.</p>
+  <p>Esa base es plata dormida. En <a class="link" href="/casos/gardiol">Gardiol</a>, una inmobiliaria uruguaya con más de diez asesores, recontactar 2.700 contactos fríos por WhatsApp terminó, en 60 días, en 4 operaciones cerradas que el equipo ya daba por perdidas. Esta guía explica cómo hacerlo sin poner en riesgo tu número.</p>
+
+  <h2>1. Lo que exige Meta antes de escribirle a alguien que no te escribió</h2>
+  <p>WhatsApp tiene dos reglas que definen todo lo demás:</p>
+  <ul>
+    <li><strong>La ventana de 24 horas.</strong> Cuando un contacto te escribe, tenés 24 horas para responderle con mensajes libres. Pasado ese plazo, o si la conversación la iniciás vos, solo podés mandar <strong>plantillas aprobadas por Meta</strong>. Un recontacto a leads fríos siempre cae en este caso.</li>
+    <li><strong>El consentimiento (opt-in).</strong> La política de mensajería de WhatsApp Business pide que la persona haya aceptado recibir mensajes tuyos por WhatsApp. Un contacto que te dejó su teléfono para consultar por una propiedad no es lo mismo que una lista comprada: no uses bases de terceros.</li>
+  </ul>
+  <p>Además, Meta mide la <strong>calidad de tu número</strong> según cómo reacciona la gente: si muchos te bloquean o te reportan, la calidad baja y Meta puede limitar cuántos mensajes mandás o pausar la plantilla. También limita cuántas personas distintas podés contactar por día, y ese límite sube a medida que mantenés buena calidad. Por eso un recontacto se hace por tandas, no de una.</p>
+  <p>Para todo esto necesitás la API de WhatsApp Business (directamente o a través de un proveedor). La app común de WhatsApp Business no sirve para campañas a miles de contactos.</p>
+
+  <h2>2. Ordená la base antes de escribir</h2>
+  <p>No le escribas a todos igual. Antes de la primera tanda:</p>
+  <ol>
+    <li><strong>Sacá los que no corresponden:</strong> clientes con operación cerrada, colegas, proveedores, números repetidos y contactos que pidieron no recibir más mensajes.</li>
+    <li><strong>Separá por antigüedad.</strong> Arrancá por los que consultaron en los últimos meses: se acuerdan de vos y responden más. Los de hace años van al final.</li>
+    <li><strong>Separá por interés.</strong> Venta, alquiler, emprendimiento, zona. Te permite mandar un mensaje que tenga sentido para cada grupo.</li>
+    <li><strong>Separá por unidad de negocio</strong> si tenés más de una. En <a class="link" href="/casos/arkken">Arkken</a>, cada unidad (corporativa, residencial y un barrio privado en preventa) tiene su propio agente y su propia base.</li>
+  </ol>
+
+  <h2>3. El primer mensaje: corto, personal y con una pregunta fácil</h2>
+  <p>El objetivo del primer mensaje no es vender: es que la persona responda. Lo que mejor funciona:</p>
+  <ul>
+    <li>Nombrar a la inmobiliaria y recordar por qué te conoce ("consultaste por un departamento en Palermo").</li>
+    <li>Una sola pregunta que se responda con una palabra ("¿Seguís buscando?").</li>
+    <li>Botones de respuesta rápida ("Sí, sigo buscando" / "Ya no") para que responder cueste un toque.</li>
+    <li>Nada de mayúsculas, emojis de oferta ni "ÚLTIMA OPORTUNIDAD": aumentan los bloqueos y bajan la calidad del número.</li>
+  </ul>
+  <p>Ejemplos listos para adaptar en la guía de <a class="link" href="/guias/plantillas-de-whatsapp-para-inmobiliarias">plantillas de WhatsApp para inmobiliarias</a>.</p>
+
+  <h2>4. Lo difícil: qué pasa cuando responden</h2>
+  <p>Una campaña de recontacto no falla por el mensaje: falla porque responden 300 personas el mismo día y nadie las atiende. Antes de mandar la primera tanda tenés que saber quién responde, en cuánto tiempo y qué pasa con cada respuesta:</p>
+  <ul>
+    <li><strong>Responder rápido.</strong> La ventana de 24 horas se abre cuando el contacto contesta. Si le respondés a las 30 horas, ya necesitás otra plantilla.</li>
+    <li><strong>Calificar.</strong> Preguntar lo justo para saber si está para una visita (zona, presupuesto, plazo, si tiene que vender para comprar). Ver <a class="link" href="/guias/calificar-leads-inmobiliarios">cómo calificar leads inmobiliarios</a>.</li>
+    <li><strong>Seguir.</strong> El que responde "sí, pero en marzo" necesita un seguimiento en marzo, no ahora.</li>
+    <li><strong>Cargar en el CRM.</strong> Cada respuesta tiene que quedar en el contacto con su estado, o la próxima campaña vuelve a empezar de cero.</li>
+  </ul>
+  <p>Esta es la parte que más conviene automatizar. En Arkken, entre junio y octubre de 2026 el equipo recontactó a 5.752 contactos: 1.196 respondieron y los agentes de IA dejaron 1.209 leads calificados y cargados en Tokko para que los tome un asesor, sin carga manual.</p>
+
+  <h2>5. Medí lo que importa</h2>
+  <table>
+    <thead><tr><th>Métrica</th><th>Qué te dice</th></tr></thead>
+    <tbody>
+      <tr><td>Mensajes entregados</td><td>Cuántos números de la base siguen activos en WhatsApp.</td></tr>
+      <tr><td>Tasa de respuesta</td><td>Si el mensaje y el segmento tienen sentido. Comparala entre grupos, no contra un número mágico.</td></tr>
+      <tr><td>Bloqueos y calidad del número</td><td>Si estás escribiéndole a gente que no quería saber nada. Si sube, frená y revisá el segmento.</td></tr>
+      <tr><td>Leads calificados como calientes</td><td>Cuántos están para una visita o una propuesta.</td></tr>
+      <tr><td>Visitas y operaciones</td><td>El resultado real. Tarda semanas: no midas la campaña a los tres días.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Resumen</h2>
+  <ol>
+    <li>Plantilla aprobada por Meta y contactos que te dieron su teléfono.</li>
+    <li>Base limpia, separada por antigüedad, interés y unidad.</li>
+    <li>Primer mensaje corto con una pregunta de una palabra y botones.</li>
+    <li>Tandas, mirando la calidad del número.</li>
+    <li>Alguien (o algo) que responda, califique, haga el seguimiento y cargue en el CRM en el día.</li>
+  </ol>
+</Guia>

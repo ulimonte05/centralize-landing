@@ -7,6 +7,8 @@ import { faqItems } from '@/lib/faq';
 import { ORDEN_PLAN } from '@/lib/pedidos';
 import { SCENES } from '@/lib/scenes';
 import casos from '@/data/casos.json';
+import guias from '@/data/guias.json';
+import { USOS } from '@/lib/usos';
 
 // Resumen del sitio para asistentes de IA (formato llms.txt). Sale de los mismos datos que la web: precios, cifras y FAQ.
 export const GET: APIRoute = () => {
@@ -55,6 +57,13 @@ ${faq}
 - [Centralito, asistente de IA para asesores inmobiliarios](https://centralize.dev/): qué hace, precio y preguntas frecuentes.
 - [${ventas}, agentes de IA para inmobiliarias con equipo](https://centralize.dev/inmobiliarias): canales, panel y automatizaciones a medida.
 ${casos.map(c => `- [Caso ${c.nombre}](https://centralize.dev/casos/${c.slug}): ${c.titulo}.`).join('\n')}
+- [Qué le podés pedir a Centralito](https://centralize.dev/usos): los ${USOS.length} pedidos, cada uno con un ejemplo.
+${USOS.map(u => `- [${u.titulo}](https://centralize.dev${u.path}): ${u.descripcion}`).join('\n')}
+- [Integración con Tokko Broker](https://centralize.dev/integraciones/tokko-broker): qué hacen Centralito y ${ventas} sobre Tokko.
+- [Integraciones](https://centralize.dev/integraciones): Tokko Broker, KiteProp, Xintel, canales y portales.
+- [Casos](https://centralize.dev/casos): inmobiliarias que trabajan con Centralize.
+- [Guías](https://centralize.dev/guias): guías para inmobiliarias y asesores.
+${guias.map(g => `- [${g.titulo}](https://centralize.dev/guias/${g.slug}): ${g.descripcion}`).join('\n')}
 - [Probar Centralito](https://centralize.dev/contratar): alta de la prueba.
 - [Contacto](https://centralize.dev/contacto): WhatsApp de ventas ${contact.whatsapp_ventas.visible}.
 `;

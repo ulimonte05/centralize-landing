@@ -1,0 +1,15 @@
+---
+// La conversación de ejemplo de un pedido, ya resuelta y sin animación (páginas /usos).
+import { renderSceneFinal } from '@/lib/render';
+import type { Escena } from '@/lib/scenes';
+interface Props { escena: Escena }
+const { escena } = Astro.props;
+const inner = renderSceneFinal(escena, 'hero');
+---
+<figure class="chat chat-static" data-scene={escena.id}>
+  <div class="chat-head">
+    <img src="/assets/centralito-96.webp" width="36" height="36" alt="" loading="lazy">
+    <div class="who"><b>Centralito</b><small>en línea</small><span class="tag">{escena.etiqueta}</span></div>
+  </div>
+  <div class="chat-body"><div class="msgs" role="log" aria-label="Conversación de ejemplo con Centralito"><Fragment set:html={inner} /></div></div>
+</figure>

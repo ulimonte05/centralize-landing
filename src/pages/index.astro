@@ -5,10 +5,12 @@ import HomeBlocks from '@/components/HomeBlocks.astro';
 import { OFFER } from '@/lib/offer';
 import { faqItems } from '@/lib/faq';
 import { ORG, WEBSITE, centralitoApp, faqPage, graph } from '@/lib/schema';
-const description = `Centralito es el asistente de IA para inmobiliarias que opera tu CRM desde WhatsApp: tasa con comparables de la Red Tokko, edita fichas, arma el PDF de una propiedad y te recuerda los seguimientos. Para asesores de Argentina y Uruguay. ${OFFER.gratis}${OFFER.mode === 'free_month' ? ', sin tarjeta' : ''}.`;
-const ld = graph(ORG, WEBSITE, centralitoApp(description), faqPage(faqItems()));
+// Corta (≤160) para que Google no la trunque; la larga queda en el schema de la app
+const description = `Tasaciones, fichas, leads y búsquedas en Tokko, pedidos por WhatsApp. Para asesores de Argentina y Uruguay. ${OFFER.gratis}${OFFER.mode === 'free_month' ? ', sin tarjeta' : ''}.`;
+const appDescription = `Centralito es el asistente de IA para inmobiliarias que opera tu CRM desde WhatsApp: tasa con comparables de la Red Tokko, edita fichas, arma el PDF de una propiedad y te recuerda los seguimientos. Para asesores de Argentina y Uruguay. ${OFFER.gratis}${OFFER.mode === 'free_month' ? ', sin tarjeta' : ''}.`;
+const ld = graph(ORG, WEBSITE, centralitoApp(appDescription), faqPage(faqItems()));
 ---
-<Base title="Centralito: asistente de IA para inmobiliarias por WhatsApp | Centralize" description={description} path="/" active="home">
+<Base title="Centralito: asistente de IA para inmobiliarias por WhatsApp" description={description} path="/" active="home">
   <script slot="head" type="application/ld+json" set:html={ld} />
   <HomeHero />
   <HomeBlocks />
