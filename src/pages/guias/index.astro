@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Respaldo from '@/components/Respaldo.astro';
 import guias from '@/data/guias.json';
 import { ORG, SITE, graph } from '@/lib/schema';
 const path = '/guias';
@@ -22,9 +23,21 @@ const ld = graph(ORG, {
         <h1>Guías para inmobiliarias y asesores</h1>
         <p class="lead">Lo que aprendimos trabajando con inmobiliarias de Argentina y Uruguay: WhatsApp, leads, tasaciones y CRM, sin vueltas.</p>
       </header>
+      <div class="prose">
+        <h2>Por dónde empezar</h2>
+        <ul>
+          <li><strong>Tenés miles de contactos en el CRM que no volvieron a saber de vos:</strong> empezá por <a class="link" href="/guias/recontactar-leads-frios-por-whatsapp">cómo recontactar leads fríos por WhatsApp</a>. Es donde más rápido aparece plata que ya era tuya.</li>
+          <li><strong>Vas a mandar mensajes por la API de WhatsApp por primera vez:</strong> leé <a class="link" href="/guias/plantillas-de-whatsapp-para-inmobiliarias">plantillas de WhatsApp para inmobiliarias</a> antes de armar la primera campaña, para que Meta no te las rechace.</li>
+          <li><strong>Te responden muchos y no sabés a quién atender primero:</strong> <a class="link" href="/guias/calificar-leads-inmobiliarios">cómo calificar leads inmobiliarios</a> te da las cinco preguntas y cuándo pasárselo a un asesor.</li>
+          <li><strong>Sos asesor y querés captar a buen precio:</strong> <a class="link" href="/guias/como-hacer-un-acm-inmobiliario">cómo hacer un ACM inmobiliario</a>, paso a paso, y cómo hacerlo en minutos.</li>
+        </ul>
+        <p>Las cuatro están escritas para Argentina y Uruguay: Tokko, la Red Tokko, Zonaprop, Argenprop y las reglas de Meta tal como aplican acá. Cuando damos una cifra, es de un cliente que nos autorizó a publicarla.</p>
+        <h2>Todas las guías</h2>
+      </div>
       <ul class="cards">
         {guias.map(g => <li><a href={`/guias/${g.slug}`}><b>{g.titulo}</b><span>{g.descripcion}</span></a></li>)}
       </ul>
+      <Respaldo />
     </div>
   </section>
 </Base>

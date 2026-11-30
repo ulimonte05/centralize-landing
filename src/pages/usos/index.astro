@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Respaldo from '@/components/Respaldo.astro';
 import { USOS, USOS_POR_FAMILIA } from '@/lib/usos';
 import { OFFER } from '@/lib/offer';
 import { ORG, SITE, graph } from '@/lib/schema';
@@ -35,6 +36,7 @@ const ld = graph(ORG, {
         <a class="btn btn-primary" href="/contratar" data-cta="contratar" data-section="usos">{OFFER.cta}</a>
         <a class="btn btn-outline" href="/sandbox" data-cta="sandbox" data-section="usos">Probarlos en el sandbox</a>
       </div>
+      <Respaldo producto="centralito" />
     </div>
   </section>
 </Base>

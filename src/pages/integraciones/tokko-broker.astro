@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Respaldo from '@/components/Respaldo.astro';
 import { USOS } from '@/lib/usos';
 import { OFFER } from '@/lib/offer';
 import contact from '@/data/contact.json';
@@ -64,6 +65,7 @@ const destacados = ['tasacion-acm', 'buscar-red', 'cargar-lead', 'quien-consulto
         <h2>Preguntas</h2>
         {faq.map(f => <details class="faq-d"><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
+      <Respaldo />
     </div>
   </article>
 </Base>
