@@ -1,0 +1,24 @@
+---
+// Quién está detrás y con qué evidencia (para las páginas de contenido: /usos, /guias, /integraciones).
+// Solo cifras de claims.json con su fecha de corte y clientes que autorizaron aparecer.
+import claims from '@/data/claims.json';
+import casos from '@/data/casos.json';
+interface Props { producto?: 'centralito' | 'ventas' | 'ambos' }
+const { producto = 'ambos' } = Astro.props;
+const clientes = claims.showClientLogos ? claims.clientLogos : [];
+const lista = (xs: string[]) => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`;
+const cifras = [
+  producto !== 'ventas' && claims.centralito.pedidos,
+  producto !== 'centralito' && claims.ventas.leads,
+  producto !== 'centralito' && claims.ventas.inmobiliarias,
+].filter(Boolean) as string[];
+---
+<aside class="respaldo" aria-label="Quién está detrás">
+  <p class="mono up">Quién está detrás</p>
+  <p>Centralize hace agentes de IA para inmobiliarias de Argentina y Uruguay. Lo que contamos acá sale de lo que hacen todos los días los asesores y las inmobiliarias que trabajan con nosotros.</p>
+  <ul>
+    {cifras.map(c => <li>{c}</li>)}
+  </ul>
+  <p class="respaldo-corte">Cifras contadas {claims.corte_visible}.{clientes.length > 0 && <> Trabajan con Centralize, entre otras, {lista(clientes)}.</>}</p>
+  <p class="respaldo-links">{casos.map(c => <a class="link" href={`/casos/${c.slug}`}>Caso {c.nombre}</a>)}<a class="link" href="/contacto">Contacto y datos legales</a></p>
+</aside>

@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Respaldo from '@/components/Respaldo.astro';
 import contact from '@/data/contact.json';
 import { ORG, SITE, graph } from '@/lib/schema';
 const path = '/integraciones';
@@ -20,7 +21,7 @@ const ld = graph(ORG, {
       <header class="page-head">
         <p class="eyebrow">Integraciones</p>
         <h1>Agentes de IA sobre el CRM que ya usás</h1>
-        <p class="lead">Centralize no te pide cambiar de CRM: los agentes trabajan sobre el tuyo y dejan todo cargado ahí.</p>
+        <p class="lead">Centralize no te pide cambiar de CRM ni cargar nada dos veces: los agentes trabajan sobre el tuyo y todo lo que hacen queda registrado ahí.</p>
       </header>
       <ul class="cards">
         <li><a href="/integraciones/tokko-broker"><b>Tokko Broker</b><span>Centralito y {v}. Cartera, Red Tokko, contactos, consultas y fichas.</span></a></li>
@@ -28,14 +29,32 @@ const ld = graph(ORG, {
         <li><a href="/inmobiliarias"><b>Xintel</b><span>{v}: los agentes califican cada lead y lo cargan en Xintel.</span></a></li>
       </ul>
       <div class="prose">
+        <h2>Qué se integra con qué</h2>
+        <table>
+          <thead><tr><th></th><th>Centralito (para cada asesor)</th><th>{v} (para la inmobiliaria)</th></tr></thead>
+          <tbody>
+            <tr><td>Tokko Broker</td><td>Sí: busca, carga, edita, tasa y arma PDFs sobre tu Tokko</td><td>Sí: carga y califica los leads, recontacta la base</td></tr>
+            <tr><td>KiteProp</td><td>A pedido</td><td>Sí</td></tr>
+            <tr><td>Xintel</td><td>A pedido</td><td>Sí</td></tr>
+            <tr><td>Otro CRM</td><td>A pedido</td><td>A pedido</td></tr>
+          </tbody>
+        </table>
+        <h2>Cómo se conecta</h2>
+        <p><strong>Centralito</strong> trabaja con un usuario de tu CRM. Te conviene darle uno a tu nombre: se guarda en el entorno aislado de tu Centralito, no aparece en el chat y lo revocás cuando quieras cambiando la contraseña. Nunca les escribe a tus clientes.</p>
+        <p><strong>{v}</strong> se conecta desde la sección Integraciones del panel. Los agentes cargan cada lead calificado en el CRM, con lo que se habló, para que lo tome un asesor.</p>
         <h2>Canales</h2>
-        <p>WhatsApp (con la API oficial de Meta y plantillas aprobadas), Instagram (mensajes directos y comentarios) y Facebook (mensajes de publicaciones y anuncios). Conectás tu número de WhatsApp sin cambiarlo.</p>
+        <ul>
+          <li><strong>WhatsApp:</strong> con la API oficial de Meta y plantillas aprobadas. Conectás tu número en 15 minutos, sin cambiarlo.</li>
+          <li><strong>Instagram:</strong> mensajes directos y comentarios sobre publicaciones.</li>
+          <li><strong>Facebook:</strong> mensajes de publicaciones y anuncios.</li>
+        </ul>
         <h2>Portales</h2>
-        <p>Centralito busca comparables en Zonaprop, Argenprop y MercadoLibre para las tasaciones, además de tu cartera y la Red Tokko.</p>
+        <p>Para las tasaciones, Centralito busca comparables en Zonaprop, Argenprop y MercadoLibre, además de tu cartera y la Red Tokko. Cómo se arma un ACM, paso a paso: <a class="link" href="/guias/como-hacer-un-acm-inmobiliario">cómo hacer un ACM inmobiliario</a>.</p>
         <h2>¿Usás otro CRM?</h2>
         <p>Lo conectamos a pedido. Contanos cuál usás y qué querés que haga el agente.</p>
         <div class="cta-row" style="margin-top:20px"><a class="btn btn-primary" href="/contacto" data-section="integraciones">Contactanos</a></div>
       </div>
+      <Respaldo />
     </div>
   </section>
 </Base>

@@ -2,6 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import ChatEstatico from '@/components/ChatEstatico.astro';
 import MobileBar from '@/components/MobileBar.astro';
+import Respaldo from '@/components/Respaldo.astro';
 import { USOS, seoTitle, type UsoCompleto } from '@/lib/usos';
 import { OFFER } from '@/lib/offer';
 import { ORG, SITE, centralitoApp, graph } from '@/lib/schema';
@@ -64,6 +65,7 @@ const ld = graph(ORG, {
             {otros.map(o => <li><a href={o.path}><b>{o.titulo}</b><span>{o.escena.antes} → {o.escena.despues}</span></a></li>)}
           </ul>
           <p><a class="link" href="/usos">Ver todo lo que le podés pedir</a></p>
+          <Respaldo producto="centralito" />
         </div>
         <ChatEstatico escena={uso.escena} />
       </div>

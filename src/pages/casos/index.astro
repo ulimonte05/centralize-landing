@@ -1,10 +1,12 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Respaldo from '@/components/Respaldo.astro';
 import casos from '@/data/casos.json';
 import contact from '@/data/contact.json';
 import { ORG, SITE, graph } from '@/lib/schema';
 const path = '/casos';
 const ventas = contact.productos.ventas.nombre;
+const dur = contact.calcom.duracion.replace(' minutos', ' min');
 const ld = graph(ORG, {
   '@type': 'CollectionPage',
   '@id': `${SITE}${path}#pagina`,
@@ -22,15 +24,29 @@ const ld = graph(ORG, {
       <header class="page-head">
         <p class="eyebrow">Casos</p>
         <h1>Inmobiliarias que trabajan con Centralize</h1>
-        <p class="lead">Las cifras salen de la cuenta de cada inmobiliaria en Centralize y se publican con su autorización.</p>
+        <p class="lead">Qué hicieron y qué resultados tuvieron, con las cifras de su cuenta en Centralize. Cada caso se publica con autorización escrita de la inmobiliaria.</p>
       </header>
-      <ul class="cards">
-        {casos.map(c => <li><a href={`/casos/${c.slug}`}><b>{c.titulo}</b><span>{c.ciudades.join(' y ')}, {c.pais} · {c.equipo}</span></a></li>)}
-      </ul>
-      <div class="cta-row" style="margin-top:32px">
-        <a class="btn btn-primary" href="/inmobiliarias" data-section="casos">Ver {ventas}</a>
-        <a class="btn btn-outline" href={contact.calcom.url} target="_blank" rel="noopener" data-cta="demo" data-section="casos">Agendar demo</a>
+      {casos.map(c => (
+        <section class="caso-resumen" aria-labelledby={`caso-${c.slug}`}>
+          <h2 id={`caso-${c.slug}`}><a href={`/casos/${c.slug}`}>{c.titulo}</a></h2>
+          <p class="muted">{c.ciudades.join(' y ')}, {c.pais} · {c.equipo} · CRM: {c.crm} · Con Centralize desde {c.desde}</p>
+          <ul class="caso-cifras">
+            {c.cifras.map(x => <li><b>{x.valor}</b> {x.detalle}</li>)}
+          </ul>
+          <p>{c.problema}</p>
+          <p><a class="link" href={`/casos/${c.slug}`}>Leer el caso de {c.nombre}</a></p>
+        </section>
+      ))}
+      <div class="prose">
+        <h2>Qué tienen en común</h2>
+        <p>Las dos inmobiliarias tenían lo mismo en Tokko: miles de contactos que habían consultado y no habían vuelto a tener noticias, y un equipo sin tiempo para hacer el segundo, el tercero y el cuarto mensaje a mano. En las dos, {ventas} recontactó esa base por WhatsApp con plantillas aprobadas por Meta, los agentes de IA atendieron las respuestas, calificaron a cada lead y lo dejaron cargado en Tokko para un asesor. Y en las dos los asesores usan Centralito para trabajar sobre Tokko desde su WhatsApp.</p>
+        <p>Si querés hacer lo mismo con tu base, la guía para <a class="link" href="/guias/recontactar-leads-frios-por-whatsapp">recontactar leads fríos por WhatsApp</a> explica qué exige Meta y cómo ordenar la base antes de escribir.</p>
       </div>
+      <div class="cta-row" style="margin-top:32px">
+        <a class="btn btn-primary" href={contact.calcom.url} target="_blank" rel="noopener" data-cta="demo" data-section="casos">Agendar demo de {dur}</a>
+        <a class="btn btn-outline" href="/inmobiliarias" data-section="casos">Ver {ventas}</a>
+      </div>
+      <Respaldo producto="ventas" />
     </div>
   </section>
 </Base>
