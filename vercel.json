@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "www.centralize.dev" }], "destination": "https://centralize.dev/", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.centralize.dev" }], "destination": "https://centralize.dev/:path*", "permanent": true },
     { "source": "/ventas", "destination": "/inmobiliarias", "permanent": true },
     { "source": "/a-medida", "destination": "/inmobiliarias", "permanent": true },
