@@ -3,6 +3,8 @@ import Base from '@/layouts/Base.astro';
 import WaLink from '@/components/WaLink.astro';
 import { priceLine, guarantee } from '@/lib/pricing';
 import { OFFER } from '@/lib/offer';
+import claims from '@/data/claims.json';
+import casos from '@/data/casos.json';
 export const prerender = true;
 const ar = priceLine('AR');
 const usd = priceLine('UY');
@@ -33,6 +35,9 @@ const description = free
         <div class="card contratar-card" data-contratar data-api={api}>
           <p class="mono up">Qué incluye</p>
           <ul class="contratar-lista">{incluye.map(t => <li><span class="tick" aria-hidden="true"></span>{t}</li>)}</ul>
+          <p class="mono up" style="margin-top:24px">Quién lo usa</p>
+          <p class="contratar-prueba">{claims.centralito.pedidos}, contados {claims.corte_visible}.{casos.length > 0 && <> Lo usan los asesores de {casos.map((c, i) => <>{i > 0 && (i === casos.length - 1 ? ' y ' : ', ')}<a class="link" href={`/casos/${c.slug}`}>{c.nombre}</a></>)}.</>}</p>
+          <p class="contratar-prueba muted">Lo hace <a class="link" href="/contacto">Centralize</a>, que arma agentes de IA para inmobiliarias de Argentina y Uruguay. Mirá <a class="link" href="/usos">qué le podés pedir</a> o probalo en el <a class="link" href="/sandbox">sandbox</a>.</p>
         </div>
         {free ? (
           <form class="card contratar-card contratar-pago form" method="post" action="/contratar" data-free-form data-api={api} novalidate aria-describedby="f-error">

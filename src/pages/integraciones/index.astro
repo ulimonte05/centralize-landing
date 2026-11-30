@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import contact from '@/data/contact.json';
+import { ORG, SITE, graph } from '@/lib/schema';
+const path = '/integraciones';
+const v = contact.productos.ventas.nombre;
+const ld = graph(ORG, {
+  '@type': 'WebPage',
+  '@id': `${SITE}${path}#pagina`,
+  name: 'Integraciones de Centralize con CRMs inmobiliarios',
+  url: `${SITE}${path}`,
+  inLanguage: 'es-AR',
+  isPartOf: { '@id': `${SITE}/#web` },
+});
+---
+<Base title="Integraciones con CRMs inmobiliarios | Centralize" description="Centralize se integra con Tokko Broker, KiteProp y Xintel, con WhatsApp, Instagram y Facebook, y con los portales Zonaprop, Argenprop y MercadoLibre." path={path} active="inmobiliarias">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <section class="page">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Integraciones</p>
+        <h1>Agentes de IA sobre el CRM que ya usás</h1>
+        <p class="lead">Centralize no te pide cambiar de CRM: los agentes trabajan sobre el tuyo y dejan todo cargado ahí.</p>
+      </header>
+      <ul class="cards">
+        <li><a href="/integraciones/tokko-broker"><b>Tokko Broker</b><span>Centralito y {v}. Cartera, Red Tokko, contactos, consultas y fichas.</span></a></li>
+        <li><a href="/inmobiliarias"><b>KiteProp</b><span>{v}: los agentes califican cada lead y lo cargan en KiteProp.</span></a></li>
+        <li><a href="/inmobiliarias"><b>Xintel</b><span>{v}: los agentes califican cada lead y lo cargan en Xintel.</span></a></li>
+      </ul>
+      <div class="prose">
+        <h2>Canales</h2>
+        <p>WhatsApp (con la API oficial de Meta y plantillas aprobadas), Instagram (mensajes directos y comentarios) y Facebook (mensajes de publicaciones y anuncios). Conectás tu número de WhatsApp sin cambiarlo.</p>
+        <h2>Portales</h2>
+        <p>Centralito busca comparables en Zonaprop, Argenprop y MercadoLibre para las tasaciones, además de tu cartera y la Red Tokko.</p>
+        <h2>¿Usás otro CRM?</h2>
+        <p>Lo conectamos a pedido. Contanos cuál usás y qué querés que haga el agente.</p>
+        <div class="cta-row" style="margin-top:20px"><a class="btn btn-primary" href="/contacto" data-section="integraciones">Contactanos</a></div>
+      </div>
+    </div>
+  </section>
+</Base>

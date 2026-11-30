@@ -1,0 +1,71 @@
+---
+// Envoltorio de cada guía (/guias/<slug>): meta, Article + BreadcrumbList, cabecera, fecha y cierre con CTA.
+import Base from '@/layouts/Base.astro';
+import guias from '@/data/guias.json';
+import { ORG, SITE, graph } from '@/lib/schema';
+import { seoTitle } from '@/lib/usos';
+interface Props { slug: string; cta?: 'centralito' | 'ventas' }
+const { slug, cta = 'ventas' } = Astro.props;
+const g = guias.find(x => x.slug === slug);
+if (!g) throw new Error(`guias.json: falta "${slug}"`);
+const path = `/guias/${g.slug}`;
+const fecha = new Date(`${g.publicado}T12:00:00Z`).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const otras = guias.filter(x => x.slug !== g.slug);
+const ld = graph(ORG, {
+  '@type': 'Article',
+  '@id': `${SITE}${path}#guia`,
+  headline: g.titulo,
+  description: g.descripcion,
+  datePublished: g.publicado,
+  dateModified: g.publicado,
+  inLanguage: 'es-AR',
+  url: `${SITE}${path}`,
+  mainEntityOfPage: `${SITE}${path}`,
+  author: { '@id': `${SITE}/#org` },
+  publisher: { '@id': `${SITE}/#org` },
+  image: `${SITE}/og/centralito.png`,
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Centralize', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: `${SITE}/guias` },
+    { '@type': 'ListItem', position: 3, name: g.corto, item: `${SITE}${path}` },
+  ],
+});
+const title = seoTitle(g.seo_titulo);
+---
+<Base title={title} description={g.descripcion} path={path} ogType="article" active="guias">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <article class="page">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta"><a href="/guias">Guías</a> / <span>{g.corto}</span></nav>
+      <header class="page-head">
+        <h1>{g.titulo}</h1>
+        <p class="lead">{g.descripcion}</p>
+        <p class="guia-meta">Centralize · <time datetime={g.publicado}>{fecha}</time></p>
+      </header>
+      <div class="prose">
+        <slot />
+        <div class="cta-final">
+          {cta === 'ventas' ? (
+            <>
+              <h2>¿Querés que lo haga un agente de IA?</h2>
+              <p>Centralize Ventas recontacta tu base por WhatsApp con plantillas aprobadas por Meta, responde, califica cada lead y lo carga en tu CRM (Tokko, KiteProp o Xintel).</p>
+              <div class="cta-row"><a class="btn btn-primary" href="/inmobiliarias" data-section={`guia-${g.slug}`}>Ver Centralize Ventas</a><a class="btn btn-outline" href="/casos" data-section={`guia-${g.slug}`}>Ver casos</a></div>
+            </>
+          ) : (
+            <>
+              <h2>Pedíselo a Centralito</h2>
+              <p>Centralito es el asistente de IA que opera tu Tokko desde WhatsApp. Le escribís como a un colega y te devuelve el trabajo hecho.</p>
+              <div class="cta-row"><a class="btn btn-primary" href="/contratar" data-cta="contratar" data-section={`guia-${g.slug}`}>Probalo gratis</a><a class="btn btn-outline" href="/usos" data-section={`guia-${g.slug}`}>Qué le podés pedir</a></div>
+            </>
+          )}
+        </div>
+        <h2>Otras guías</h2>
+      </div>
+      <ul class="cards">
+        {otras.map(o => <li><a href={`/guias/${o.slug}`}><b>{o.corto}</b><span>{o.descripcion}</span></a></li>)}
+      </ul>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from '@/layouts/Base.astro';
+import guias from '@/data/guias.json';
+import { ORG, SITE, graph } from '@/lib/schema';
+const path = '/guias';
+const ld = graph(ORG, {
+  '@type': 'CollectionPage',
+  '@id': `${SITE}${path}#pagina`,
+  name: 'Guías de IA y WhatsApp para inmobiliarias',
+  url: `${SITE}${path}`,
+  inLanguage: 'es-AR',
+  isPartOf: { '@id': `${SITE}/#web` },
+  mainEntity: { '@type': 'ItemList', itemListElement: guias.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.titulo, url: `${SITE}/guias/${g.slug}` })) },
+});
+---
+<Base title="Guías de IA y WhatsApp para inmobiliarias | Centralize" description="Guías prácticas para inmobiliarias y asesores: recontactar leads por WhatsApp, plantillas de Meta, cómo hacer un ACM y cómo calificar leads." path={path} active="guias">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <section class="page">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Guías</p>
+        <h1>Guías para inmobiliarias y asesores</h1>
+        <p class="lead">Lo que aprendimos trabajando con inmobiliarias de Argentina y Uruguay: WhatsApp, leads, tasaciones y CRM, sin vueltas.</p>
+      </header>
+      <ul class="cards">
+        {guias.map(g => <li><a href={`/guias/${g.slug}`}><b>{g.titulo}</b><span>{g.descripcion}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

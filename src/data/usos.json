@@ -1,0 +1,188 @@
+{
+  "_nota": "Una página indexable por pedido de Centralito (/usos/<slug>). El chat de ejemplo sale de src/data/scenes/<id>.json y la plantilla del pedido de capabilities.json. Solo hechos del producto: nada de cifras de clientes acá (esas van en casos.json con autorización).",
+  "usos": [
+    {
+      "slug": "tasacion-acm-con-ia",
+      "id": "tasacion-acm",
+      "familia": "Tasar y armar",
+      "titulo": "Tasación inmobiliaria con IA: el ACM en minutos",
+      "h1": "Tasación con IA: el ACM con comparables, en minutos y en PDF",
+      "descripcion": "Pedile a Centralito un ACM por WhatsApp: busca comparables en tu cartera, la Red Tokko y los portales y te deja el PDF listo para el propietario.",
+      "intro": "Un análisis comparativo de mercado (ACM) lleva una o dos horas: buscar publicaciones parecidas en la Red Tokko y en los portales, descartar las que no sirven, sacar el valor por metro cuadrado y armar un informe presentable. Con Centralito se lo pedís por WhatsApp con los datos de la propiedad, como se lo pedirías a un colega.",
+      "puntos": [
+        "Busca comparables en tu cartera de Tokko, en la Red Tokko y en los portales (Zonaprop, Argenprop, MercadoLibre).",
+        "Te dice cuántas publicaciones usó, cuáles descartó por estar fuera de rango y el valor por m² que resulta.",
+        "Te deja la tasación en PDF. La revisás y, si te cierra, se la mandás vos al propietario."
+      ],
+      "aclaracion": "Un ACM es una referencia de mercado para la conversación con el propietario. No reemplaza una tasación formal firmada por un martillero o corredor matriculado."
+    },
+    {
+      "slug": "buscar-en-la-red-tokko",
+      "id": "buscar-red",
+      "familia": "Buscar",
+      "titulo": "Buscar en la Red Tokko desde WhatsApp",
+      "h1": "Buscá en la Red Tokko desde WhatsApp, con lo que comparte cada inmobiliaria",
+      "descripcion": "Cuando no tenés nada propio, Centralito busca en la Red Tokko por zona, ambientes y precio y te pasa cada opción con la inmobiliaria y cuánto comparte.",
+      "intro": "Cuando un cliente pide algo que no tenés en cartera, la Red Tokko suele tener la respuesta, pero buscarla desde el celular, entre visita y visita, es media hora de filtros y capturas. Con Centralito escribís lo que busca el cliente y te devuelve las opciones que entran.",
+      "puntos": [
+        "Busca en la Red Tokko por operación, zona, ambientes, precio y lo que pidas (balcón, cochera, lo que sea).",
+        "Te pasa cada opción con la inmobiliaria que la tiene y el porcentaje que comparte.",
+        "Si querés, te redacta el mensaje para el cliente. El mensaje lo mandás vos."
+      ]
+    },
+    {
+      "slug": "resumen-diario-de-leads",
+      "id": "resumen-del-dia",
+      "familia": "Leads",
+      "titulo": "Resumen diario de leads y pendientes por WhatsApp",
+      "h1": "Arrancá el día sabiendo qué leads entraron anoche",
+      "descripcion": "Centralito te escribe cada mañana qué leads entraron en Tokko, cuáles siguen sin atender y tus pendientes del día. Y te recuerda lo que le pidas, a horario.",
+      "intro": "Los leads que entran a la noche o el fin de semana son los que más rápido se enfrían. En vez de abrir Tokko a ver qué hay, Centralito te manda a la hora que elijas un resumen con los leads nuevos, los que siguen sin atender y lo que tenés en la agenda.",
+      "puntos": [
+        "Un resumen diario, a la hora que vos digas, con leads nuevos, leads sin atender y pendientes del día.",
+        "Recordatorios en el momento: \"recordame a las 17 llamar a Jorge\" y a esa hora te avisa.",
+        "Todo sale de tu Tokko: no tenés que cargar nada en otro lado."
+      ]
+    },
+    {
+      "slug": "cargar-leads-en-tokko-desde-whatsapp",
+      "id": "cargar-lead",
+      "familia": "Leads",
+      "titulo": "Cargar leads en Tokko desde WhatsApp",
+      "h1": "Cargá un lead en Tokko desde la visita, con un mensaje",
+      "descripcion": "Escribile a Centralito el nombre, el teléfono y la propiedad. Revisa que el contacto no exista, lo carga en Tokko con la consulta y te confirma.",
+      "intro": "El lead que conocés en una visita o en la calle termina anotado en una libreta o en un audio, y se carga en Tokko cuando volvés a la oficina, si es que se carga. Con Centralito lo cargás en el momento, desde el chat que ya tenés abierto.",
+      "puntos": [
+        "Antes de cargar revisa que el contacto no exista, para no duplicar.",
+        "Lo carga con la propiedad que consultó y asignado a vos.",
+        "Te confirma qué cargó y lo verifica en Tokko."
+      ]
+    },
+    {
+      "slug": "quien-consulto-por-una-propiedad",
+      "id": "quien-consulto",
+      "familia": "Leads",
+      "titulo": "¿Quién consultó por esta propiedad? Preguntale a Tokko",
+      "h1": "¿Quién consultó por esta propiedad? Una pregunta y tenés la lista",
+      "descripcion": "Preguntale a Centralito quién consultó por una propiedad: te pasa nombre, teléfono y estado de cada lead, y cuáles todavía no la vieron.",
+      "intro": "Para saber quién consultó por una propiedad en Tokko hay que abrir la ficha, ir a la pestaña de consultas y entrar contacto por contacto. Con Centralito lo preguntás por WhatsApp, por dirección o por código, y te responde con la lista.",
+      "puntos": [
+        "Te pasa cada consulta con nombre, teléfono y estado del lead.",
+        "Te marca quiénes todavía no tuvieron visita.",
+        "Sirve para el informe al propietario o para hacer el seguimiento de una baja de precio."
+      ]
+    },
+    {
+      "slug": "alertas-de-leads-sin-atender",
+      "id": "rutina-leads-sin-cargar",
+      "familia": "Leads",
+      "titulo": "Alertas de leads sin atender en Tokko por WhatsApp",
+      "h1": "Que te avise si tenés leads sin atender, y solo si hay",
+      "descripcion": "Centralito revisa tus leads nuevos en Tokko a los horarios que elijas y te escribe por WhatsApp solo si alguno sigue sin atender.",
+      "intro": "Un lead que espera horas una respuesta se va con otra inmobiliaria. En vez de mirar Tokko por las dudas, armás una rutina: Centralito revisa a los horarios que le digas y te escribe solo cuando hay algo para atender.",
+      "puntos": [
+        "Elegís cuántas veces por día y a qué hora revisa.",
+        "Te escribe solo si hay leads sin atender: si no hay nada, no te molesta.",
+        "La rutina la cambiás o la apagás con otro mensaje."
+      ]
+    },
+    {
+      "slug": "buscar-propiedades-en-tu-cartera",
+      "id": "buscar-cartera",
+      "familia": "Buscar",
+      "titulo": "Buscar propiedades en tu cartera de Tokko por WhatsApp",
+      "h1": "Buscá en tu cartera como lo dirías, sin los filtros de Tokko",
+      "descripcion": "Pedile a Centralito \"venta en Villa Crespo, 2 ambientes, hasta 130 mil\" y te pasa las propiedades de tu cartera que entran, con el link de cada una.",
+      "intro": "Los filtros de Tokko en el celular son lentos cuando estás con un cliente adelante. Con Centralito escribís lo que buscás en castellano y te contesta con las propiedades de tu cartera que entran.",
+      "puntos": [
+        "Busca por operación, zona, tipo, ambientes, precio y lo que agregues.",
+        "Te pasa cada propiedad con el link para reenviar.",
+        "Si no tenés nada propio, le pedís que busque en la Red Tokko."
+      ]
+    },
+    {
+      "slug": "cruzar-propiedades-con-contactos",
+      "id": "quien-busca-algo-asi",
+      "familia": "Buscar",
+      "titulo": "Cruzar una propiedad nueva con tus contactos de Tokko",
+      "h1": "Entró una propiedad: ¿quién de tus contactos buscaba algo así?",
+      "descripcion": "Contale a Centralito la propiedad que entró y te pasa la lista de contactos que buscaban algo parecido, con teléfono. El mensaje lo mandás vos.",
+      "intro": "Cuando entra una propiedad nueva, los primeros interesados suelen estar en tu propia base: gente que consultó por algo parecido hace semanas o meses. Acordarte de quién pedía qué es imposible. Centralito cruza la propiedad con las búsquedas y consultas de tus contactos en Tokko.",
+      "puntos": [
+        "Cruza la propiedad con las búsquedas y consultas de tus contactos en Tokko.",
+        "Te separa los que consultaron hace poco de los más viejos.",
+        "Te pasa la lista con teléfono. A quién escribirle y qué decirle lo decidís vos."
+      ]
+    },
+    {
+      "slug": "ficha-de-propiedad-en-pdf-con-tu-marca",
+      "id": "ficha-con-tu-marca",
+      "familia": "Tasar y armar",
+      "titulo": "Ficha de propiedad en PDF con tu marca, desde WhatsApp",
+      "h1": "La ficha de una propiedad en PDF, con tu logo y tu teléfono",
+      "descripcion": "Pedile a Centralito la ficha en PDF de una propiedad de Tokko: precio, superficie, fotos, tu logo y tu teléfono, lista para reenviar.",
+      "intro": "Mandar la ficha de Tokko tal cual muestra la marca de la inmobiliaria o, peor, la de otra. Armar una propia lleva capturas y media hora de Canva. Con Centralito se la pedís por dirección o código y te devuelve el PDF.",
+      "puntos": [
+        "Toma los datos y las fotos de la ficha en Tokko.",
+        "Le pone tu logo y tu teléfono.",
+        "Te la deja en el chat para que la reenvíes a quien quieras."
+      ]
+    },
+    {
+      "slug": "editar-fichas-en-lote",
+      "id": "cambios-en-lote",
+      "familia": "Fichas y base",
+      "titulo": "Editar fichas de Tokko en lote, con tu OK antes",
+      "h1": "Cambios en muchas fichas a la vez, con tu OK antes de tocar nada",
+      "descripcion": "Pedile a Centralito un cambio en todas las fichas de un edificio o filtro: te muestra el plan, espera tu OK, lo aplica en Tokko y verifica cada ficha.",
+      "intro": "Agregar un aviso legal, actualizar un precio o cambiar el estado de veinte fichas es una tarde de abrir y guardar, una por una. Centralito lo hace en lote, pero primero te muestra exactamente qué va a cambiar.",
+      "puntos": [
+        "Te muestra el plan: cuántas fichas y qué cambia en cada una.",
+        "No toca nada hasta que le das el OK.",
+        "Aplica los cambios en Tokko y verifica ficha por ficha."
+      ]
+    },
+    {
+      "slug": "segmentar-contactos-del-crm",
+      "id": "segmentar-contactos",
+      "familia": "Fichas y base",
+      "titulo": "Segmentar contactos de Tokko en castellano",
+      "h1": "Segmentá tu base de contactos con una pregunta",
+      "descripcion": "Pedile a Centralito \"los que consultaron por 3 ambientes en Palermo y nunca tuvieron visita\": revisa toda tu base, los etiqueta en Tokko y te pasa el Excel.",
+      "intro": "Sacar una lista de contactos con criterio (zona, tipo de propiedad, si tuvieron visita, cuánto hace que no responden) es exportar, filtrar y cruzar planillas. Con Centralito lo pedís como lo dirías y te dice cuántos contactos revisó.",
+      "puntos": [
+        "Revisa toda tu base y te dice cuántos contactos leyó.",
+        "Te propone la etiqueta y la aplica en Tokko solo con tu OK.",
+        "Te pasa la lista en Excel para que decidas qué hacer con ella."
+      ]
+    },
+    {
+      "slug": "cargar-datos-desde-fotos-y-planos",
+      "id": "leer-fotos-planos",
+      "familia": "Fichas y base",
+      "titulo": "Sacar los datos de un plano o una foto con IA",
+      "h1": "Mandale un plano y te saca superficie, ambientes y dormitorios",
+      "descripcion": "Mandale a Centralito la foto de un plano o de un brochure: te saca superficie, ambientes, dormitorios y lo que tenga, y si querés lo carga en la ficha.",
+      "intro": "Pasar los datos de un plano o de un brochure a la ficha es medir, sumar y tipear. Con Centralito le mandás la foto por WhatsApp y te devuelve los datos ordenados.",
+      "puntos": [
+        "Lee planos, fotos y brochures en PDF.",
+        "Te devuelve superficie, ambientes, dormitorios, baños y lo que encuentre.",
+        "Te pregunta si lo carga en la ficha o te lo deja así."
+      ]
+    },
+    {
+      "slug": "planillas-de-excel-y-sheets-actualizadas",
+      "id": "planillas-al-dia",
+      "familia": "Fichas y base",
+      "titulo": "Planillas de Excel o Sheets que se actualizan solas",
+      "h1": "La planilla que nadie actualiza, al día cada semana",
+      "descripcion": "Pedile a Centralito una planilla con tus operaciones, leads o fichas de Tokko en Excel o Google Sheets, y que la actualice sola cada semana.",
+      "intro": "La planilla de operaciones o de captaciones arranca prolija y a las tres semanas está vieja. Centralito la arma con los datos de tu Tokko y la mantiene al día con la frecuencia que le pidas.",
+      "puntos": [
+        "La arma en Excel o en Google Sheets, con las columnas que pidas.",
+        "La actualiza sola el día y la hora que elijas.",
+        "Te avisa solo si cambió algo."
+      ]
+    }
+  ]
+}

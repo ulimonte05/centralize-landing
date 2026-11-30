@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import { USOS, USOS_POR_FAMILIA } from '@/lib/usos';
+import { OFFER } from '@/lib/offer';
+import { ORG, SITE, graph } from '@/lib/schema';
+const path = '/usos';
+const ld = graph(ORG, {
+  '@type': 'CollectionPage',
+  '@id': `${SITE}${path}#pagina`,
+  name: 'Qué le podés pedir a Centralito',
+  url: `${SITE}${path}`,
+  inLanguage: 'es-AR',
+  isPartOf: { '@id': `${SITE}/#web` },
+  mainEntity: { '@type': 'ItemList', itemListElement: USOS.map((u, i) => ({ '@type': 'ListItem', position: i + 1, name: u.titulo, url: `${SITE}${u.path}` })) },
+});
+---
+<Base title="Qué le podés pedir a Centralito, tu asistente de IA" description={`Los ${USOS.length} pedidos que Centralito hace en tu Tokko desde WhatsApp: tasaciones, leads, búsquedas en la Red Tokko, fichas en PDF, cambios en lote y más.`} path={path} active="home">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <section class="page">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Asistente de IA para inmobiliarias</p>
+        <h1>Qué le podés pedir a Centralito</h1>
+        <p class="lead">Centralito opera tu Tokko Broker desde WhatsApp. Estos son los {USOS.length} pedidos que más le hacen los asesores, cada uno con un ejemplo de cómo se lo pedís y qué te devuelve.</p>
+      </header>
+      {USOS_POR_FAMILIA.map(f => (
+        <section aria-labelledby={`fam-${f.nombre}`}>
+          <h2 class="fam-title" id={`fam-${f.nombre}`}>{f.nombre}</h2>
+          <ul class="cards">
+            {f.usos.map(u => <li><a href={u.path}><b>{u.titulo}</b><span>{u.escena.antes} → {u.escena.despues}</span></a></li>)}
+          </ul>
+        </section>
+      ))}
+      <div class="cta-row" style="margin-top:32px">
+        <a class="btn btn-primary" href="/contratar" data-cta="contratar" data-section="usos">{OFFER.cta}</a>
+        <a class="btn btn-outline" href="/sandbox" data-cta="sandbox" data-section="usos">Probarlos en el sandbox</a>
+      </div>
+    </div>
+  </section>
+</Base>

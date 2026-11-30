@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.centralize.dev" }], "destination": "https://centralize.dev/:path*", "permanent": true },
     { "source": "/ventas", "destination": "/inmobiliarias", "permanent": true },
     { "source": "/a-medida", "destination": "/inmobiliarias", "permanent": true },
     { "source": "/centralito", "destination": "/", "permanent": true },
@@ -10,6 +11,7 @@
     { "source": "/precios", "destination": "/contratar", "permanent": true }
   ],
   "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }, { "key": "X-Frame-Options", "value": "SAMEORIGIN" }] },
     { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/gracias", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]

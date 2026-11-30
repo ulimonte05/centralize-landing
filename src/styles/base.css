@@ -71,3 +71,6 @@ html.motion-reduced *,html.motion-reduced *::before,html.motion-reduced *::after
 /* utilidades de breakpoint: el móvil (≤767px) tiene su propia versión del home */
 .only-m{display:none}
 @media (max-width:767px){.only-m{display:revert}.only-d{display:none!important}}
+
+/* Eyebrow dentro del H1: el tema de la página queda en el encabezado sin cambiar el diseño */
+h1 .h1-tema{display:block;line-height:1.4}

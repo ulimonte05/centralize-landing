@@ -9,6 +9,9 @@ import { faqItems } from '@/lib/faq';
 import { OFFER } from '@/lib/offer';
 import { CORTO, FAMILIAS, FUERA_DEL_PLAN } from '@/lib/pedidos';
 import { SCENES, TOTAL } from '@/lib/scenes';
+import { usoPorId } from '@/lib/usos';
+// Las tarjetas de pedidos llevan a /usos/<slug> (indexable, con el chat de ejemplo); desde ahí se va al sandbox.
+const usoHref = (id: string) => usoPorId(id)?.path ?? `/sandbox#carta-${id}`;
 // "Tasar y armar" va primero: es el diferencial (tasación con comparables de la Red Tokko).
 const PRIMERO = 'Tasar y armar';
 const ordenFam = [...FAMILIAS].sort((a, b) => Number(b.nombre === PRIMERO) - Number(a.nombre === PRIMERO));
@@ -41,7 +44,7 @@ const items = faqItems();
           <ul>
             {f.items.map(p => (
               <li>
-                <a class="ped" href={`/sandbox#carta-${p.id}`} data-cta="sandbox" data-section="pedidos">
+                <a class="ped" href={usoHref(p.id)} data-cta="uso" data-section="pedidos">
                   <span class="ped-msg">{p.texto}</span>
                   <span class="ped-antes"><s>{p.antes}</s><span>{p.despues}</span></span>
                 </a>
@@ -50,11 +53,11 @@ const items = faqItems();
           </ul>
         </div>
       ))}
-      <p class="ped-mas"><a class="link" href="/sandbox" data-cta="sandbox" data-section="pedidos">Ver los {TOTAL} pedidos en el sandbox</a></p>
+      <p class="ped-mas"><a class="link" href="/usos" data-cta="uso" data-section="pedidos">Ver los {TOTAL} pedidos</a> · <a class="link" href="/sandbox" data-cta="sandbox" data-section="pedidos">Probarlos en el sandbox</a></p>
     </div>
   </div>
   <div class="rail-m only-m" data-rail-m>
-    {rail.map((r, i) => <a class="rail-card" href={`/sandbox#carta-${r.id}`} data-cta="sandbox" data-section="rail" style={`--i:${i}`}><b>{r.fam}</b><span>{r.corto}</span><i aria-hidden="true">→</i></a>)}
+    {rail.map((r, i) => <a class="rail-card" href={usoHref(r.id)} data-cta="uso" data-section="rail" style={`--i:${i}`}><b>{r.fam}</b><span>{r.corto}</span><i aria-hidden="true">→</i></a>)}
     <a class="rail-card rail-end" href="/sandbox" data-cta="sandbox" data-section="rail"><span>Probalos con tu propio texto</span><i aria-hidden="true">→</i></a>
   </div>
   <p class="rail-dots only-m" aria-hidden="true"><span></span><span></span><span></span><span></span></p>
@@ -69,7 +72,7 @@ const items = faqItems();
 </section>
 <section class="block" id="confianza" aria-labelledby="conf-h">
   <div class="wrap">
-    <div class="block-head"><h2 id="conf-h">Vos decidís qué sale y a quién.</h2><p class="lead">{claims.centralito.pedidos}, contados <span class="nowrap">{claims.corte_visible}</span>.{casos[0] && <> <a class="link" href={`/casos/${casos[0].slug}`}>Mirá el caso de {casos[0].nombre}</a>.</>}</p></div>
+    <div class="block-head"><h2 id="conf-h">Vos decidís qué sale y a quién.</h2><p class="lead">{claims.centralito.pedidos}, contados <span class="nowrap">{claims.corte_visible}</span>.{casos[0] && <> <a class="link" href={`/casos/${casos[0].slug}`}>Mirá el caso de {casos[0].nombre}</a> o <a class="link" href="/casos">todos los casos</a>.</>}</p></div>
     <dl class="reglas">
       <div><dt>Trabaja en Tokko</dt><dd>Lee y edita tu cartera y tus leads, y busca en la Red Tokko. ¿Usás otro CRM? Lo conectamos para vos.</dd></div>
       <div><dt>Nunca les escribe a tus clientes</dt><dd>Te deja el texto o el PDF listo y lo mandás vos desde tu WhatsApp.</dd></div>

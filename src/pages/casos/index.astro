@@ -1,0 +1,36 @@
+---
+import Base from '@/layouts/Base.astro';
+import casos from '@/data/casos.json';
+import contact from '@/data/contact.json';
+import { ORG, SITE, graph } from '@/lib/schema';
+const path = '/casos';
+const ventas = contact.productos.ventas.nombre;
+const ld = graph(ORG, {
+  '@type': 'CollectionPage',
+  '@id': `${SITE}${path}#pagina`,
+  name: 'Casos de inmobiliarias que trabajan con Centralize',
+  url: `${SITE}${path}`,
+  inLanguage: 'es-AR',
+  isPartOf: { '@id': `${SITE}/#web` },
+  mainEntity: { '@type': 'ItemList', itemListElement: casos.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.seo_titulo, url: `${SITE}/casos/${c.slug}` })) },
+});
+---
+<Base title="Casos de inmobiliarias con agentes de IA | Centralize" description="Cómo inmobiliarias de Argentina y Uruguay recontactan leads fríos por WhatsApp y cargan leads en Tokko con agentes de IA. Cifras reales, con autorización." path={path} active="inmobiliarias">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <section class="page">
+    <div class="wrap">
+      <header class="page-head">
+        <p class="eyebrow">Casos</p>
+        <h1>Inmobiliarias que trabajan con Centralize</h1>
+        <p class="lead">Las cifras salen de la cuenta de cada inmobiliaria en Centralize y se publican con su autorización.</p>
+      </header>
+      <ul class="cards">
+        {casos.map(c => <li><a href={`/casos/${c.slug}`}><b>{c.titulo}</b><span>{c.ciudades.join(' y ')}, {c.pais} · {c.equipo}</span></a></li>)}
+      </ul>
+      <div class="cta-row" style="margin-top:32px">
+        <a class="btn btn-primary" href="/inmobiliarias" data-section="casos">Ver {ventas}</a>
+        <a class="btn btn-outline" href={contact.calcom.url} target="_blank" rel="noopener" data-cta="demo" data-section="casos">Agendar demo</a>
+      </div>
+    </div>
+  </section>
+</Base>

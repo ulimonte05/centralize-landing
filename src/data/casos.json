@@ -1,7 +1,7 @@
 [
   {
     "_nota": "Publicado con autorización escrita de la inmobiliaria (confirmada por Pedro el 2026-10-30). Cifras confirmadas por Centralize. Cita: null hasta tener una textual con nombre y cargo.",
-    "slug": "gardiol",
+    "slug": "gardiol", "seo_titulo": "Caso Gardiol: 4 operaciones recuperadas con IA en 60 días", "seo_descripcion": "Gardiol, inmobiliaria uruguaya, recontactó por WhatsApp 2.700 leads fríos en 60 días y cerró 4 operaciones que daba por perdidas.",
     "nombre": "Gardiol",
     "pais": "Uruguay",
     "ciudades": [
@@ -49,7 +49,7 @@
   },
   {
     "_nota": "Publicado con autorización de Arkken Group (confirmada por Pedro el 2026-10-30). Cifras sacadas de prod con corte 2026-10-30 16:55 UTC; consultas y contexto en docs/research/2026-10-30-arkken-metricas-case-study.md del workspace. Sin visitas ni operaciones: no hay datos propios. Cita: null hasta tener una textual con nombre y cargo.",
-    "slug": "arkken",
+    "slug": "arkken", "seo_titulo": "Caso Arkken: 5.752 contactos recontactados por WhatsApp", "seo_descripcion": "Arkken Group recontactó 5.752 contactos por WhatsApp en cinco meses: 1.196 respondieron y la IA dejó 1.209 leads cargados en Tokko.",
     "nombre": "Arkken Group",
     "pais": "Argentina",
     "ciudades": [

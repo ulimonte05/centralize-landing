@@ -1,0 +1,73 @@
+---
+import Base from '@/layouts/Base.astro';
+import ChatEstatico from '@/components/ChatEstatico.astro';
+import MobileBar from '@/components/MobileBar.astro';
+import { USOS, seoTitle, type UsoCompleto } from '@/lib/usos';
+import { OFFER } from '@/lib/offer';
+import { ORG, SITE, centralitoApp, graph } from '@/lib/schema';
+
+// Una página por pedido de Centralito, con el chat de ejemplo ya resuelto (antes el contenido solo existía en /sandbox, que no se indexa).
+export function getStaticPaths() {
+  return USOS.map(u => ({ params: { slug: u.slug }, props: { uso: u } }));
+}
+const { uso } = Astro.props as { uso: UsoCompleto };
+const otros = USOS.filter(u => u.familia === uso.familia && u.slug !== uso.slug).concat(USOS.filter(u => u.familia !== uso.familia)).slice(0, 3);
+const ld = graph(ORG, {
+  '@type': 'WebPage',
+  '@id': `${SITE}${uso.path}#pagina`,
+  name: uso.h1,
+  description: uso.descripcion,
+  url: `${SITE}${uso.path}`,
+  inLanguage: 'es-AR',
+  isPartOf: { '@id': `${SITE}/#web` },
+  about: { '@id': `${SITE}/#centralito` },
+}, centralitoApp('Centralito es el asistente de IA para inmobiliarias que opera tu CRM (Tokko Broker) desde WhatsApp.'), {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Centralito', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Qué le podés pedir', item: `${SITE}/usos` },
+    { '@type': 'ListItem', position: 3, name: uso.titulo, item: `${SITE}${uso.path}` },
+  ],
+});
+---
+<Base title={seoTitle(uso.titulo)} description={uso.descripcion} path={uso.path} active="home">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <article class="page">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta"><a href="/">Centralito</a> / <a href="/usos">Qué le podés pedir</a> / <span>{uso.familia}</span></nav>
+      <div class="uso-grid">
+        <div>
+          <header class="page-head">
+            <h1>{uso.h1}</h1>
+            <p class="lead">{uso.descripcion}</p>
+          </header>
+          <div class="prose">
+            <p>{uso.intro}</p>
+            <ul class="antes-despues" aria-label="Antes y después">
+              <li><b>Antes</b>{uso.escena.antes}</li>
+              <li><b>Con Centralito</b>{uso.escena.despues}</li>
+            </ul>
+            <h2>Qué hace</h2>
+            <ul>{uso.puntos.map(p => <li>{p}</li>)}</ul>
+            {uso.aclaracion && <p class="aclaracion">{uso.aclaracion}</p>}
+            <h2>Cómo se lo pedís</h2>
+            <p>Le escribís por WhatsApp como a un colega. Por ejemplo:</p>
+            <p class="plantilla">{uso.plantilla}</p>
+            <p>No hace falta usar estas palabras exactas: lo entiende como lo digas. Centralito trabaja sobre tu Tokko Broker y nunca les escribe a tus clientes: lo que sale hacia un cliente lo mandás vos.</p>
+            <div class="cta-row" style="margin-top:24px" data-bar-sentinel>
+              <a class="btn btn-primary" href="/contratar" data-cta="contratar" data-section={`uso-${uso.slug}`}>{OFFER.cta}</a>
+              <a class="btn btn-outline" href={`/sandbox#carta-${uso.id}`} data-cta="sandbox" data-section={`uso-${uso.slug}`}>Probarlo en el sandbox</a>
+            </div>
+            <h2>Otros pedidos</h2>
+          </div>
+          <ul class="cards">
+            {otros.map(o => <li><a href={o.path}><b>{o.titulo}</b><span>{o.escena.antes} → {o.escena.despues}</span></a></li>)}
+          </ul>
+          <p><a class="link" href="/usos">Ver todo lo que le podés pedir</a></p>
+        </div>
+        <ChatEstatico escena={uso.escena} />
+      </div>
+    </div>
+  </article>
+  <MobileBar section={`uso-${uso.slug}`} primary={{ href: '/contratar', label: OFFER.cta, cta: 'contratar' }} />
+</Base>

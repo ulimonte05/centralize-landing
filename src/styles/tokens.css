@@ -9,8 +9,8 @@
   /* chat estilo WhatsApp (modo oscuro) */
   --chat-bg:#0B141A; --chat-ink:#E9EDEF; --chat-muted:#8696A0; --chat-card:#111B21; --chat-line:rgba(255,255,255,.08);
   --bubble-in:#202C33; --bubble-out:#005C4B; --composer:#1F2C34; --field:#2A3942; --send:#00A884;
-  --display:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:"Inter Variable","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --body:"Inter Variable","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   --ease:cubic-bezier(.16,1,.3,1); --ease-spring:cubic-bezier(.3,1.6,.5,1);
   --r-pill:999px; --r-card:20px; --r-chat:26px; --r-bubble:14px;

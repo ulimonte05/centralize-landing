@@ -21,13 +21,13 @@ const ld = graph(ORG, {
 });
 const waText = `Hola, vengo de centralize.dev y quiero una propuesta para mi inmobiliaria (${v})`;
 ---
-<Base title="Agentes de IA para inmobiliarias con equipo: campañas, respuestas y seguimiento | Centralize" description={`${v} recontacta tu base con mensajes aprobados por Meta, responde en WhatsApp, Instagram y Facebook, califica y carga el lead en tu CRM. Y armamos automatizaciones a medida para tu equipo.`} path="/inmobiliarias" active="inmobiliarias">
+<Base title="Agentes de IA para inmobiliarias: WhatsApp, Instagram y CRM" description={`${v} recontacta tu base por WhatsApp con mensajes aprobados por Meta, responde en Instagram y Facebook, califica cada lead y lo carga en tu CRM.`} path="/inmobiliarias" active="inmobiliarias">
   <script slot="head" type="application/ld+json" set:html={ld} />
   <section class="page">
     <div class="wrap">
       <div class="page-head" style="max-width:860px">
         <p class="eyebrow">Para inmobiliarias con equipo</p>
-        <h1><span class="only-d">Agentes de IA para tu inmobiliaria: campañas, respuestas y seguimiento, sobre tu CRM.</span><span class="only-m">La IA que habla con tus clientes, <em>sobre tu CRM.</em></span></h1>
+        <h1>Agentes de IA para tu inmobiliaria: <span class="only-d">campañas, respuestas y seguimiento, </span><em>sobre tu CRM.</em></h1>
         <p class="frase-fija">{v} trabaja con los clientes de tu inmobiliaria: responde, recontacta y califica tus leads. Es otro producto que Centralito, se contrata aparte y lo incluye para todo tu equipo.</p>
         <div class="cta-row" style="margin-top:22px" data-bar-sentinel><a class="btn btn-primary" href={demo} target="_blank" rel="noopener" data-cta="demo" data-section="inmobiliarias-hero">Agendar demo de {dur}</a><WaLink section="inmobiliarias" variant="btn-outline" label="Pedir propuesta por WhatsApp" text={waText} class="only-d" /></div>
       </div>
@@ -49,12 +49,13 @@ const waText = `Hola, vengo de centralize.dev y quiero una propuesta para mi inm
       </div>
       <div class="prose">
         <h2>El panel</h2>
-        <p>Bandeja de entrada, Campañas, Probar bot, Contactos, Integraciones (Tokko, KiteProp, Xintel), Equipo y Uso de WhatsApp. Ves cuánto gasta cada asesor en WhatsApp y le ponés un tope.</p>
+        <p>Bandeja de entrada, Campañas, Probar bot, Contactos, <a class="link" href="/integraciones">Integraciones</a> (<a class="link" href="/integraciones/tokko-broker">Tokko</a>, KiteProp, Xintel), Equipo y Uso de WhatsApp. Ves cuánto gasta cada asesor en WhatsApp y le ponés un tope.</p>
         <h2>Centralito para todo el equipo</h2>
         <p>{v} incluye Centralito para cada asesor. Centralito trabaja para ellos: busca, ordena, tasa, arma y recuerda. Todo lo que le llega a un cliente lo manda el asesor.</p>
         <div style="margin:24px 0"><Proof which="ventas" /></div>
         {casos.length > 0 && <h2>{casos.length === 1 ? 'Un caso' : 'Casos de clientes'}</h2>}
         {casos.map(c => <p><strong>{c.nombre}.</strong> {c.resumen} <a class="link" href={`/casos/${c.slug}`}>Leer el caso de {c.nombre}</a></p>)}
+        <p>¿Querés hacerlo con tu base? Empezá por la guía para <a class="link" href="/guias/recontactar-leads-frios-por-whatsapp">recontactar leads fríos por WhatsApp</a>.</p>
       </div>
       <div class="page-head" style="max-width:860px;margin-top:48px">
         <p class="eyebrow">A medida</p>

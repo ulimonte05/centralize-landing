@@ -1,0 +1,69 @@
+---
+import Base from '@/layouts/Base.astro';
+import { USOS } from '@/lib/usos';
+import { OFFER } from '@/lib/offer';
+import contact from '@/data/contact.json';
+import { ORG, SITE, graph } from '@/lib/schema';
+const path = '/integraciones/tokko-broker';
+const v = contact.productos.ventas.nombre;
+const faq = [
+  { q: '¿Necesito una cuenta de Tokko Broker?', a: 'Sí. Centralito y Centralize Ventas trabajan sobre tu Tokko: no lo reemplazan ni duplican tus datos en otro sistema.' },
+  { q: '¿Es seguro darle mi usuario de Tokko?', a: 'Te conviene darle un usuario a tu nombre. Se guarda en el entorno aislado de tu Centralito, no aparece en el chat y lo revocás cuando quieras cambiando la contraseña en Tokko.' },
+  { q: '¿Les escribe a mis clientes?', a: 'Centralito no: te deja el texto o el PDF listo y lo mandás vos. Centralize Ventas sí conversa con los clientes de la inmobiliaria, con las reglas y el tono que define la inmobiliaria.' },
+  { q: '¿Y si uso otro CRM?', a: 'Centralize Ventas también se integra con KiteProp y Xintel. Para Centralito, si usás otro CRM lo conectamos a pedido.' },
+];
+const ld = graph(ORG, {
+  '@type': 'WebPage',
+  '@id': `${SITE}${path}#pagina`,
+  name: 'Integración de Centralize con Tokko Broker',
+  url: `${SITE}${path}`,
+  inLanguage: 'es-AR',
+  isPartOf: { '@id': `${SITE}/#web` },
+  about: [{ '@id': `${SITE}/#centralito` }, { '@type': 'SoftwareApplication', name: 'Tokko Broker', applicationCategory: 'BusinessApplication' }],
+}, {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}, {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Centralize', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: 'Integraciones', item: `${SITE}/integraciones` },
+    { '@type': 'ListItem', position: 3, name: 'Tokko Broker', item: `${SITE}${path}` },
+  ],
+});
+const destacados = ['tasacion-acm', 'buscar-red', 'cargar-lead', 'quien-consulto', 'cambios-en-lote', 'segmentar-contactos'].map(id => USOS.find(u => u.id === id)!).filter(Boolean);
+---
+<Base title="Tokko Broker con IA: operá tu CRM desde WhatsApp" description="Integración de Centralize con Tokko Broker: un asistente de IA que opera tu Tokko desde WhatsApp y agentes que cargan y califican leads en Tokko solos." path={path} active="home">
+  <script slot="head" type="application/ld+json" set:html={ld} />
+  <article class="page">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta"><a href="/integraciones">Integraciones</a> / <span>Tokko Broker</span></nav>
+      <header class="page-head">
+        <p class="eyebrow">Integración</p>
+        <h1>Tokko Broker con IA, desde tu WhatsApp</h1>
+        <p class="lead">Centralize trabaja sobre tu Tokko Broker: la cartera, la Red Tokko, los contactos, las consultas y las fichas. No cambiás de CRM ni cargás nada dos veces.</p>
+      </header>
+      <div class="prose">
+        <h2>Para cada asesor: Centralito</h2>
+        <p>Centralito es un asistente de IA que opera tu Tokko desde WhatsApp. Le escribís como a un colega y lo hace en tu CRM: busca, carga, edita, tasa y te devuelve el resultado. Algunas cosas que le piden los asesores:</p>
+      </div>
+      <ul class="cards">
+        {destacados.map(u => <li><a href={u.path}><b>{u.titulo}</b><span>{u.escena.antes} → {u.escena.despues}</span></a></li>)}
+      </ul>
+      <p><a class="link" href="/usos">Ver los {USOS.length} pedidos</a></p>
+      <div class="cta-row" style="margin:20px 0 8px"><a class="btn btn-primary" href="/contratar" data-cta="contratar" data-section="integracion-tokko">{OFFER.cta}</a></div>
+      <div class="prose">
+        <h2>Para la inmobiliaria: {v}</h2>
+        <p>{v} son agentes de IA que hablan con los clientes de la inmobiliaria por WhatsApp, Instagram y Facebook, y dejan todo en Tokko:</p>
+        <ul>
+          <li>Recontactan la base de contactos de Tokko con plantillas de WhatsApp aprobadas por Meta.</li>
+          <li>Responden las consultas, califican cada lead como caliente, tibio o frío y lo cargan en Tokko para que lo tome un asesor.</li>
+          <li>Si tenés más de una unidad de negocio, cada consulta queda en el Tokko que corresponde.</li>
+        </ul>
+        <p>En <a class="link" href="/casos/arkken">Arkken Group</a>, los agentes dejaron 1.209 leads cargados en Tokko entre junio y octubre de 2026, sin carga manual. <a class="link" href="/inmobiliarias">Ver {v}</a>.</p>
+        <h2>Preguntas</h2>
+        {faq.map(f => <details class="faq-d"><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </article>
+</Base>
