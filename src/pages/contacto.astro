@@ -10,7 +10,7 @@ const v = contact.productos.ventas.nombre; const dur = contact.calcom.duracion.r
     <div class="wrap">
       <div class="page-head">
         <p class="eyebrow">Contacto</p>
-        <h1>Para empezar o preguntar.</h1>
+        <h1>Contacto: para empezar o preguntar.</h1>
         <p class="lead">Te responde el equipo, {contact.horario}.</p>
       </div>
       <div class="empezar-grid">
@@ -32,6 +32,15 @@ const v = contact.productos.ventas.nombre; const dur = contact.calcom.duracion.r
           <button class="btn btn-primary" type="submit">Enviar</button>
           <p class="muted" style="margin:12px 0 0">¿Querés darte de baja o arrepentirte? Hacelo desde <a class="link" href="/cuenta">/cuenta</a>.</p>
         </form>
+      </div>
+      <div class="prose" style="margin-top:40px">
+        <h2>¿Qué necesitás?</h2>
+        <ul>
+          <li><strong>Sos asesor y querés probar Centralito:</strong> te anotás solo en <a class="link" href="/contratar">Probar gratis</a> y lo activás desde tu WhatsApp. Antes, podés ver <a class="link" href="/usos">qué le podés pedir</a>.</li>
+          <li><strong>Tenés una inmobiliaria con equipo:</strong> mirá <a class="link" href="/inmobiliarias">{v}</a> y los <a class="link" href="/casos">casos de clientes</a>, y agendá una demo de {dur}.</li>
+          <li><strong>Ya sos cliente:</strong> el estado de tu suscripción, la tarjeta y la baja están en <a class="link" href="/cuenta">Mi cuenta</a>.</li>
+          <li><strong>Usás otro CRM que no es Tokko:</strong> contanos cuál en el formulario. Mirá las <a class="link" href="/integraciones">integraciones</a>.</li>
+        </ul>
       </div>
       <div style="max-width:68ch;margin-top:32px"><LegalData titulo="Quién está detrás de Centralize" /></div>
     </div>
